@@ -1,0 +1,325 @@
+{
+  "source": "transformers.BertTokenizer(do_lower_case=True), all-MiniLM-L6-v2 vocab",
+  "cls_id": 101,
+  "sep_id": 102,
+  "cases": [
+    {
+      "text": "Hello World",
+      "tokens": [
+        "hello",
+        "world"
+      ],
+      "input_ids": [
+        101,
+        7592,
+        2088,
+        102
+      ]
+    },
+    {
+      "text": "hello, world.",
+      "tokens": [
+        "hello",
+        ",",
+        "world",
+        "."
+      ],
+      "input_ids": [
+        101,
+        7592,
+        1010,
+        2088,
+        1012,
+        102
+      ]
+    },
+    {
+      "text": "Café",
+      "tokens": [
+        "cafe"
+      ],
+      "input_ids": [
+        101,
+        7668,
+        102
+      ]
+    },
+    {
+      "text": "café au lait",
+      "tokens": [
+        "cafe",
+        "au",
+        "lai",
+        "##t"
+      ],
+      "input_ids": [
+        101,
+        7668,
+        8740,
+        21110,
+        2102,
+        102
+      ]
+    },
+    {
+      "text": "naïve résumé",
+      "tokens": [
+        "naive",
+        "resume"
+      ],
+      "input_ids": [
+        101,
+        15743,
+        13746,
+        102
+      ]
+    },
+    {
+      "text": "unaffable",
+      "tokens": [
+        "una",
+        "##ffa",
+        "##ble"
+      ],
+      "input_ids": [
+        101,
+        14477,
+        20961,
+        3468,
+        102
+      ]
+    },
+    {
+      "text": "playing",
+      "tokens": [
+        "playing"
+      ],
+      "input_ids": [
+        101,
+        2652,
+        102
+      ]
+    },
+    {
+      "text": "doctor",
+      "tokens": [
+        "doctor"
+      ],
+      "input_ids": [
+        101,
+        3460,
+        102
+      ]
+    },
+    {
+      "text": "I forgot my login details",
+      "tokens": [
+        "i",
+        "forgot",
+        "my",
+        "log",
+        "##in",
+        "details"
+      ],
+      "input_ids": [
+        101,
+        1045,
+        9471,
+        2026,
+        8833,
+        2378,
+        4751,
+        102
+      ]
+    },
+    {
+      "text": "don't",
+      "tokens": [
+        "don",
+        "'",
+        "t"
+      ],
+      "input_ids": [
+        101,
+        2123,
+        1005,
+        1056,
+        102
+      ]
+    },
+    {
+      "text": "U.S.A.",
+      "tokens": [
+        "u",
+        ".",
+        "s",
+        ".",
+        "a",
+        "."
+      ],
+      "input_ids": [
+        101,
+        1057,
+        1012,
+        1055,
+        1012,
+        1037,
+        1012,
+        102
+      ]
+    },
+    {
+      "text": "video-upload",
+      "tokens": [
+        "video",
+        "-",
+        "up",
+        "##load"
+      ],
+      "input_ids": [
+        101,
+        2678,
+        1011,
+        2039,
+        11066,
+        102
+      ]
+    },
+    {
+      "text": "  multiple   spaces  ",
+      "tokens": [
+        "multiple",
+        "spaces"
+      ],
+      "input_ids": [
+        101,
+        3674,
+        7258,
+        102
+      ]
+    },
+    {
+      "text": "no-break space",
+      "tokens": [
+        "no",
+        "-",
+        "break",
+        "space"
+      ],
+      "input_ids": [
+        101,
+        2053,
+        1011,
+        3338,
+        2686,
+        102
+      ]
+    },
+    {
+      "text": "123 Main Street",
+      "tokens": [
+        "123",
+        "main",
+        "street"
+      ],
+      "input_ids": [
+        101,
+        13138,
+        2364,
+        2395,
+        102
+      ]
+    },
+    {
+      "text": "MiXeD CaSe",
+      "tokens": [
+        "mixed",
+        "case"
+      ],
+      "input_ids": [
+        101,
+        3816,
+        2553,
+        102
+      ]
+    },
+    {
+      "text": "test@example.com",
+      "tokens": [
+        "test",
+        "@",
+        "example",
+        ".",
+        "com"
+      ],
+      "input_ids": [
+        101,
+        3231,
+        1030,
+        2742,
+        1012,
+        4012,
+        102
+      ]
+    },
+    {
+      "text": "東京タワー",
+      "tokens": [
+        "東",
+        "京",
+        "タ",
+        "##ワ",
+        "##ー"
+      ],
+      "input_ids": [
+        101,
+        1879,
+        1755,
+        1709,
+        30262,
+        30265,
+        102
+      ]
+    },
+    {
+      "text": "Москва",
+      "tokens": [
+        "м",
+        "##о",
+        "##с",
+        "##к",
+        "##в",
+        "##а"
+      ],
+      "input_ids": [
+        101,
+        1191,
+        14150,
+        29747,
+        23925,
+        25529,
+        10260,
+        102
+      ]
+    },
+    {
+      "text": "emoji 😀 test",
+      "tokens": [
+        "em",
+        "##oj",
+        "##i",
+        "[UNK]",
+        "test"
+      ],
+      "input_ids": [
+        101,
+        7861,
+        29147,
+        2072,
+        100,
+        3231,
+        102
+      ]
+    }
+  ]
+}
