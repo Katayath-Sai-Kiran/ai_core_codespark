@@ -1,3 +1,9 @@
+## 0.1.1
+
+- Docs: removed decorative emoji from the README for a cleaner, plain-text read.
+- Docs: added a "More from ksaikiran.dev" section linking related text, search,
+  and input packages.
+
 ## 0.1.0
 
 Initial release — the on-device embedding foundation for the codespark family.
