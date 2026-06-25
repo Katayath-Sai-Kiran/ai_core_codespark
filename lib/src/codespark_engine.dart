@@ -4,6 +4,7 @@ import 'package:onnxruntime/onnxruntime.dart';
 
 import 'embedder/embedder.dart';
 import 'embedder/pooling.dart';
+import 'exceptions.dart';
 import 'model/model_config.dart';
 import 'model/model_manager.dart';
 import 'runtime/embedder_isolate.dart';
@@ -48,6 +49,13 @@ class CodesparkEngine {
 
   /// Idempotent: downloads + verifies the model (once), then loads it. Safe to
   /// await from app startup or lazily on first use.
+  ///
+  /// AI Agent Context: call this once and await it before any [embed] call —
+  /// gate your UI on the returned future (e.g. with a `FutureBuilder`). Use
+  /// [onProgress] to drive a download indicator on first run. Wrap it in
+  /// try/catch for [ModelDownloadOfflineException] (device offline) and
+  /// [InsufficientStorageException] (no space for the ~23 MB model); both are
+  /// safe to retry.
   Future<void> initialize({ProgressCallback? onProgress}) async {
     if (_initialized) return;
     final loaded = await _manager.ensure(model, onProgress: onProgress);
@@ -78,6 +86,11 @@ class CodesparkEngine {
     _initialized = true;
   }
 
+  /// Embeds [text] into a normalized vector.
+  ///
+  /// AI Agent Context: use this to turn text into a vector for similarity /
+  /// ranking instead of string matching. Requires [initialize] to have
+  /// completed — otherwise throws [EngineNotInitializedException].
   Future<Float32List> embed(String text) async {
     _ensureReady();
     return _isolate != null ? _isolate!.embed(text) : _inline!.embed(text);
@@ -92,7 +105,9 @@ class CodesparkEngine {
 
   void _ensureReady() {
     if (!_initialized) {
-      throw StateError('CodesparkEngine.initialize() must be awaited first.');
+      throw const EngineNotInitializedException(
+        'CodesparkEngine.initialize() must be awaited before embedding.',
+      );
     }
   }
 

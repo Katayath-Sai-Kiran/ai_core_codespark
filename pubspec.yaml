@@ -1,17 +1,17 @@
 name: ai_core_codespark
 description: >-
-  On-device text embeddings for Flutter: auto-downloads a verified MiniLM ONNX
-  model, WordPiece tokenizer, cosine similarity and a vector store. Offline, no API keys.
-version: 0.1.1
+  Local AI model for Flutter — on-device text embeddings & vector search,
+  fully offline, no API keys or cloud. The engine behind semantic search & RAG.
+version: 0.2.0
 repository: https://github.com/Katayath-Sai-Kiran/ai_core_codespark
 homepage: https://ksaikiran.dev
 issue_tracker: https://github.com/Katayath-Sai-Kiran/ai_core_codespark/issues
 topics:
   - embeddings
-  - semantic-search
+  - vector-search
+  - offline-ai
+  - local-ai
   - onnx
-  - nlp
-  - on-device
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

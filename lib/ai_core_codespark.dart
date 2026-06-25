@@ -7,15 +7,13 @@ library;
 // High-level facade — start here.
 export 'src/codespark_engine.dart';
 
+// Exceptions (catch `CodesparkException` for the whole family).
+export 'src/exceptions.dart';
+
 // Model management.
 export 'src/model/model_config.dart';
 export 'src/model/model_manager.dart'
-    show
-        ModelManager,
-        LoadedModel,
-        ProgressCallback,
-        ModelDownloadException,
-        ModelChecksumException;
+    show ModelManager, LoadedModel, ProgressCallback;
 
 // Embedding internals (for advanced use / custom pipelines).
 export 'src/embedder/embedder.dart';

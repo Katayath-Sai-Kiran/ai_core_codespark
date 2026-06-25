@@ -1,3 +1,15 @@
+## 0.2.0
+
+- **Typed exceptions** — `ModelDownloadOfflineException`,
+  `InsufficientStorageException`, and `EngineNotInitializedException` (all extend
+  `CodesparkException`), thrown at the right points so you can write precise
+  try/catch around `initialize()` and `embed()`.
+- **AI-agent-friendly docs** — added "AI Agent Context" guidance to the primary
+  methods (`initialize`, `embed`) and an `llms.txt` describing intent + minimal
+  syntax for LLM tooling.
+- **Example** — added `example/lib/download_progress_ui.dart` showing a real
+  first-run download UI with progress + error/retry handling.
+
 ## 0.1.1
 
 - Docs: removed decorative emoji from the README for a cleaner, plain-text read.

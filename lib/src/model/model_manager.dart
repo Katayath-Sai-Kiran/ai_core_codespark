@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../exceptions.dart';
 import 'model_config.dart';
 
 /// Progress callback: (received bytes, total bytes or -1 if unknown).
@@ -89,8 +90,19 @@ class ModelManager {
     ProgressCallback? onProgress,
   ) async {
     final part = File('${dest.path}.part');
-    final req = http.Request('GET', Uri.parse(url));
-    final resp = await _client.send(req);
+
+    final http.StreamedResponse resp;
+    try {
+      final req = http.Request('GET', Uri.parse(url));
+      resp = await _client.send(req);
+    } on SocketException catch (e) {
+      throw ModelDownloadOfflineException(
+          'No internet connection while downloading $url ($e).');
+    } on http.ClientException catch (e) {
+      throw ModelDownloadOfflineException(
+          'Network error while downloading $url ($e).');
+    }
+
     if (resp.statusCode != 200) {
       throw ModelDownloadException(
           'GET $url failed with HTTP ${resp.statusCode}');
@@ -106,6 +118,13 @@ class ModelManager {
         onProgress?.call(received, total);
       }
       await sink.flush();
+    } on FileSystemException catch (e) {
+      // errno 28 == ENOSPC (no space left on device) on Android/iOS/desktop.
+      if (e.osError?.errorCode == 28) {
+        throw InsufficientStorageException(
+            'Ran out of storage saving the model to ${dest.path}.');
+      }
+      rethrow;
     } finally {
       await sink.close();
     }
@@ -141,18 +160,4 @@ class ModelManager {
   }
 
   void close() => _client.close();
-}
-
-class ModelDownloadException implements Exception {
-  final String message;
-  ModelDownloadException(this.message);
-  @override
-  String toString() => 'ModelDownloadException: $message';
-}
-
-class ModelChecksumException implements Exception {
-  final String message;
-  ModelChecksumException(this.message);
-  @override
-  String toString() => 'ModelChecksumException: $message';
 }
